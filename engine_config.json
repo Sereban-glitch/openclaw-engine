@@ -1,0 +1,67 @@
+{
+  "host": "127.0.0.1",
+  "port": 8010,
+  "request_timeout_default": 120,
+  "retries_default": 1,
+  "fallback_on_status": [
+    429,
+    500,
+    502,
+    503,
+    504
+  ],
+  "max_wait_retry_after": 5,
+  "max_body_bytes": 20971520,
+  "api_key": "",
+  "log_file": "",
+  "advertised_models": [],
+  "channels": [
+    {
+      "name": "arena-bridge",
+      "enabled": true,
+      "base_url": "http://127.0.0.1:8000/api/v1",
+      "api_key": "",
+      "api_key_env": "ARENA_BRIDGE_API_KEY",
+      "timeout": 300,
+      "retries": 0,
+      "skip_for_tools": true,
+      "models": [
+        "arena-claude",
+        "arena-opus"
+      ],
+      "model_map": {
+        "arena-claude": "claude-sonnet-5-5-high",
+        "arena-opus": "claude-opus-4.5",
+        "*": "claude-sonnet-5-5-high"
+      },
+      "extra_headers": {}
+    },
+    {
+      "name": "gemini-aistudio",
+      "enabled": true,
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "api_key": "",
+      "api_key_env": [
+        "GEMINI_API_KEY",
+        "GEMINI_API_KEY_2",
+        "GEMINI_API_KEY_3",
+        "GEMINI_API_KEY_4",
+        "GEMINI_API_KEY_5",
+        "GEMINI_API_KEY_6"
+      ],
+      "timeout": 120,
+      "retries": 1,
+      "skip_for_tools": false,
+      "models": [
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash"
+      ],
+      "model_map": {
+        "gemini-4-hydrogen": "gemini-2.5-flash",
+        "gemini-3.8-flash": "gemini-2.5-flash",
+        "*": "gemini-2.5-flash"
+      },
+      "extra_headers": {}
+    }
+  ]
+}
